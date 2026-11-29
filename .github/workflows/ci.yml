@@ -1,0 +1,30 @@
+name: Mock runtime CI
+on:
+  pull_request:
+  push:
+    branches: [main, 'feat/**']
+permissions:
+  contents: read
+jobs:
+  mock:
+    runs-on: ubuntu-24.04
+    env:
+      INGENUITY_MODE: mock
+      INGENUITY_GEMINI: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install fastapi==0.115.12 pydantic==2.12.5 uvicorn==0.34.3 pytest==8.4.1 httpx==0.28.1 ruff==0.12.2 pillow==11.3.0
+      - run: ruff check ingenuity tests
+      - run: python -m pytest -q
+  sdk-imports:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pydantic==2.12.5 google-genai==3.6.1 hebbian-rua==0.1.11
+      - run: python -c "from google import genai; from google.genai import types; from hebbian_rua import StationClient; from hebbian_rua.client.contract.station_api import ActionSequenceRequest, ProgramCompiled; print('SDK imports PASS')"

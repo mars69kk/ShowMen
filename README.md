@@ -4,7 +4,7 @@
 **Product:** Ingenuity AI — Show once. Find another way. Verify the result.
 **Team:** ShowMen. **Repository:** `mars69kk/ShowMen` (public competition repository; owner authorized publication).
 
-This is a standalone greenfield design, not a working implementation. No dependency on external application or its repository. No robot, model credentials or local environment tested. Public repository is required per organizer clarification reported by the team on 29 Nov. Additional afternoon rules are pending. Only standalone competition material is authorized for publication. Build new application from documented RUA/Gemini interfaces.
+This branch adds a mock-first runnable Workbench to the standalone greenfield design. No dependency on external application or its repository. No live model credentials or physical execution verified. See [Run the MVP](docs/Run-MVP.md) and [implementation status](docs/Implementation-Status.md). Public repository is required per organizer clarification reported by the team on 29 Nov. Additional afternoon rules are pending. Only standalone competition material is authorized for publication. Build new application from documented RUA/Gemini interfaces.
 
 ## Start here
 1. Read [Constitution](Constitution.md), [Task](Task.md) and [Antigravity setup](docs/Antigravity-Setup.md).

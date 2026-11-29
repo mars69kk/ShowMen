@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ingenuity AI | ShowMen</title>
+<style>
+*{box-sizing:border-box}body{background:#f2f5f7;color:#172632;font:15px system-ui;margin:0}header{background:#142c3a;color:white;padding:22px 5%}header h1{margin:0;font-size:26px}header p{margin:7px 0;color:#b9d7dd}
+main{max-width:1250px;margin:auto;padding:22px;display:grid;grid-template-columns:1fr 1.3fr;gap:16px}.panel{background:white;border:1px solid #d8e2e7;border-radius:14px;padding:20px}h2{font-size:17px;margin:0 0 12px}button,select,input{font:inherit;border:1px solid #bacbd2;border-radius:7px;padding:8px;margin:4px 3px 4px 0}button{cursor:pointer;background:#e6f1f1}button.primary{background:#16685e;color:white}button.stop{background:#a82e35;color:white}button:disabled{opacity:.4;cursor:default}.warning{background:#fff1cc;border:1px solid #e4bd65;padding:10px;border-radius:8px}.slots{display:flex;gap:12px;margin:12px 0}.slot{flex:1;border:2px dashed #aab9c3;border-radius:10px;padding:12px;text-align:center;min-height:90px}.block{width:38px;height:38px;margin:8px auto;border:1px solid #344554;border-radius:5px}.blue{background:#3478c7}.green{background:#3c995f}.yellow{background:#f0c245}.graph{display:flex;flex-wrap:wrap;gap:6px}.node{border:1px solid #c2d0d5;padding:8px;border-radius:6px}.active{background:#16685e;color:white}.wide{grid-column:1/-1}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto;font-size:12px;background:#f3f6f7;padding:12px}#error{color:#9c2630;min-height:20px}label{display:inline-block}small{color:#506778}@media(max-width:760px){main{grid-template-columns:1fr}}
+</style></head><body>
+<header><h1>Ingenuity AI <small style="color:#a8c7ce">/ ShowMen</small></h1><p>Show once. Find another way. Verify the result.</p></header>
+<main>
+<div class="wide warning"><strong>SIMULATION ONLY</strong> — fixture observations, not a live camera. No physical robot connection or motion. Software stop is not an emergency stop.</div>
+<section class="panel"><h2>01 · TeachOnce</h2><p>Choose a desired arrangement or upload an approved reference photo to Gemini.</p>
+<div id="inputs"></div><button id="teach">Save draft</button><button id="confirm" class="primary">Confirm goal</button>
+<p><input type="file" id="photo" accept="image/jpeg,image/png"><button id="upload">Interpret photo with Gemini</button></p>
+<small>Photo is sent to Google only when you select Interpret. Confirm the extracted colors before executing.</small>
+<h2 style="margin-top:20px">02 · Scene</h2><select id="scenario"><option value="bronze">Bronze · direct + ReWork</option><option value="gold">Gold · detached hook</option><option value="silver">Silver · carrier handle</option><option value="no-tool">Blocked · no resource</option></select>
+<label><input type="checkbox" id="hook"> Enable simulated hook skill</label><button id="reset">Reset fixture</button>
+<p id="error" role="alert"></p></section>
+<section class="panel"><h2>03 · Goal vs observed</h2><small>Confirmed target</small><div id="goal" class="slots"></div><small>Simulated independent observation</small><div id="actual" class="slots"></div><div id="resources"></div><p id="verification"></p></section>
+<section class="panel wide"><h2>04 · Adaptive graph</h2><div id="graph" class="graph"></div><p id="status"></p><button class="primary" id="step">Execute one step</button><button id="run">Run to terminal state</button><button class="stop" id="stop">Latch software stop</button><button id="disturb">Judge: move blue while parked</button><button id="resume">Reconcile &amp; resume mock</button></section>
+<section class="panel wide"><h2>05 · Execution evidence</h2><pre id="events"></pre></section>
+</main>
+<script>
+const $=id=>document.getElementById(id),slots=["left","middle","right"],colors=["blue","yellow","green"];
+for(const slot of slots){const label=document.createElement("label");label.textContent=slot+" ";const select=document.createElement("select");select.id=slot;for(const color of colors){const opt=document.createElement("option");opt.value=color;opt.textContent=color;select.append(opt)}label.append(select);$("inputs").append(label)}
+let running=false;
+async function request(path,body){const opts=body===undefined?{}:{method:"POST",headers:{"Content-Type":"application/json","X-Ingenuity":"local"},body:JSON.stringify(body)};const r=await fetch("/api/"+path,opts);const s=await r.json();if(!r.ok)throw Error(typeof s.detail==="string"?s.detail:"Request rejected");render(s);return s}
+function tiles(id,values){const parent=$(id);parent.replaceChildren();for(const slot of slots){const div=document.createElement("div");div.className="slot";div.textContent=slot;const block=document.createElement("div");if(colors.includes(values[slot]))block.className="block "+values[slot];else block.textContent="—";div.append(block);parent.append(div)}}
+function render(s){for(const slot of slots)$(slot).value=s.draft[slot];tiles("goal",s.goal||{});const actual={};for(const [c,z] of s.world.objects)if(slots.includes(z))actual[z]=c;tiles("actual",actual);
+$("resources").textContent=s.world.objects.map(x=>x.join(": ")).join(" | ")+" · hook "+(s.world.held?"held":s.world.hook?"docked":"absent")+" · carrier handle "+s.world.handle;
+const v=s.verification;$("verification").textContent=v?"Verified slots: "+v.satisfied.length+"/3 | missing: "+v.missing.join(", ")+" | mismatch: "+v.mismatch.join(", ")+" | unknown: "+v.unknown.join(", "):"Confirm a goal first.";
+$("status").textContent=s.status+" · "+s.model+" · revision "+s.world.revision+" · "+s.steps+" mock actions";
+$("graph").replaceChildren();for(const n of ["IDLE","AWAITING_CONFIRMATION","OBSERVING","PLANNING","EXECUTING","VERIFYING","COMPLETE","STOPPED","UNRESOLVED","UNKNOWN_EXECUTION"]){const e=document.createElement("span");e.className="node"+(s.status===n?" active":"");e.textContent=n;$("graph").append(e)}
+$("events").textContent=s.events.map(e=>JSON.stringify(e)).join("\n");}
+async function action(fn){try{$("error").textContent="";await fn()}catch(e){$("error").textContent=e.message;running=false}}
+$("teach").onclick=()=>action(()=>request("teach",Object.fromEntries(slots.map(s=>[s,$(s).value]))));
+$("reset").onclick=()=>action(()=>{running=false;return request("reset",{scenario:$("scenario").value,allow_hook:$("hook").checked})});
+for(const name of ["confirm","step","disturb","resume"])$(name).onclick=()=>action(()=>request(name,{}));
+$("stop").onclick=()=>{running=false;action(()=>request("stop",{}))};
+$("run").onclick=()=>action(async()=>{if(running)return;running=true;try{for(let i=0;i<25&&running;i++){const s=await request("step",{});if(["COMPLETE","UNRESOLVED","STOPPED","UNKNOWN_EXECUTION"].includes(s.status))break;await new Promise(r=>setTimeout(r,320))}}finally{running=false}});
+$("upload").onclick=()=>action(async()=>{const f=$("photo").files[0];if(!f||f.size>4000000)throw Error("Choose a JPEG/PNG under 4 MB");const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result.split(",")[1]);reader.onerror=reject;reader.readAsDataURL(f)});await request("photo",{mime:f.type,data})});
+action(()=>request("state"));
+</script></body></html>

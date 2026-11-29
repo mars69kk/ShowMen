@@ -1,5 +1,5 @@
 # Task.md — competition critical path (29 Nov 2026 SGT)
-Status: all tasks pending verification. The following clock cutoffs are suggested, not commitments. If a cutoff has passed, simplify immediately; protect 17:00 deadline. Team roles: L (product/architecture/pitch), R (robotics/local operator), A (AI/backend), V (vision/UI). Assign real names at stand-up. Only R dispatches physical tests.
+Status: mock implementation has started; see docs/Implementation-Status.md for verified progress and physical blockers. The following clock cutoffs are suggested, not commitments. If a cutoff has passed, simplify immediately; protect 17:00 deadline. Team roles: L (product/architecture/pitch), R (robotics/local operator), A (AI/backend), V (vision/UI). Assign real names at stand-up. Only R dispatches physical tests.
 
 | ID | Priority | Owner | Depends | Work and acceptance |
 |---|---|---|---|---|
