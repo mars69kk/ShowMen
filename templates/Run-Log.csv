@@ -1,3 +1,1 @@
-<PARSED TEXT FOR SHEET: 1 / 1 TABS
-TAB NAME: Run-Log.csv>
 index,run_id,timestamp_sgt,commit_sha,mode,scenario,model_config,goal_id,scene_revision,verified_status,first_pass,recovery_attempts,hydrogen_calls,carbon_calls,inference_ms,motion_ms,total_ms,token_cost_usd,human_intervention,failure_category,evidence_ref,operator,notes
