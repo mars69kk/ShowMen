@@ -1,0 +1,21 @@
+name: Mock runtime CI
+on:
+  pull_request:
+  push:
+    branches: [main, 'feat/**']
+permissions:
+  contents: read
+jobs:
+  mock:
+    runs-on: ubuntu-24.04
+    env:
+      INGENUITY_MODE: mock
+      INGENUITY_GEMINI: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install fastapi==0.115.12 pydantic==2.11.7 uvicorn==0.34.3 pytest==8.4.1 httpx==0.28.1 ruff==0.12.2
+      - run: ruff check ingenuity tests
+      - run: python -m pytest -q
