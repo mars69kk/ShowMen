@@ -2,7 +2,7 @@
 This is simulated fixture execution, not a physical demo. No robot motion backend is enabled. No Node, sudo, Antigravity or hardware needed.
 
 From Ubuntu WSL inside the project:
-    uv sync
+    uv sync --extra vision
     uv run pytest -q
     uv run uvicorn ingenuity.app:app --host 127.0.0.1 --port 8000
 
@@ -35,3 +35,19 @@ Set HEBBIAN_STATION_URL locally only if required by station operator. This probe
 
 ## Evidence
 CI covers simulated fixture paths, unknown execution, stale observations, model rejection, stop and API. No actual physical results, camera accuracy, real model access, browser automation or lockfile verified yet. Dependency versions are pinned at direct dependency level; run uv lock locally and review lock before committing. Mock fixture is symbolic rather than physics simulation; no simulated motion geometry.
+
+## Independent camera-frame verification and RUA compile-only
+An operator can capture a frame from the existing RUA station (arm parked, no lease acquired by this command):
+    mkdir -p local-calibration
+    uv run --extra rua rua camera list
+    uv run --extra rua rua camera snapshot overhead --out local-calibration/actual.jpg
+
+Replace overhead with the actual configured camera name. Use a local JSON calibration with actual image width/height and non-overlapping left/middle/right rectangles [x0,y0,x1,y1]. Use a separate goal JSON with three distinct colors. These files are local and excluded from Git.
+    uv run --extra vision python -m ingenuity.vision local-calibration/actual.jpg local-calibration/roi.json local-calibration/goal.json
+
+The offline verifier reports color match, mismatch or unknown and deliberately does not claim physical completion or image freshness. Validate color thresholds under actual lighting.
+
+To compile an existing, operator-prepared station-native ActionSequenceRequest JSON:
+    uv run --extra rua python -m ingenuity.rua_compile local-calibration/skill.json local-calibration/compiled.json
+
+This uses the documented StationClient.compile_action_sequence and ProgramCompiled contracts: https://github.com/Hebbian-Robotics/rua/blob/main/docs/control-model.md . No lease or motion. The artifact is for local inspection; no default coordinates are provided. Real execution still requires operator-approved geometry and station checks, supervised RUA dispatch, fresh observations and actual test evidence.

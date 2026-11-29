@@ -1,8 +1,8 @@
 # Implementation status — mock-first MVP
 G0: local WSL/Python/uv/GitHub checkout verified by operator; model, RUA station, hardware, afternoon rules pending.
-T01: typed mock scaffold implemented; CI pending verification.
-T02: read-only RUA probe implemented; physical direct baseline not run.
-T03: confirmed immutable goal and deterministic fixture slot comparison implemented; physical vision not run.
+T01: typed mock scaffold implemented; initial mock runtime and design CI passed on 05fe11b; updated branch CI pending.
+T02: read-only RUA probe and compile-only inspection implemented; physical direct baseline not run.
+T03: confirmed immutable goal and deterministic fixture slot comparison implemented; offline ROI color verifier added; physical vision not run.
 T04: mock graph, local intent journal, stop, bounded recovery and unknown latch implemented; no physical adapter.
 T05: hook mechanical validation not run.
 T06: detached hook and carrier-handle mock skills implemented, hook disabled unless explicitly enabled; physical not run.
