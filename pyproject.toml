@@ -10,7 +10,7 @@ rua = ["hebbian-rua==0.1.11"]
 vision = ["pillow==11.3.0"]
 
 [dependency-groups]
-dev = ["pytest==8.4.1", "httpx==0.28.1", "ruff==0.12.2"]
+dev = ["pytest==8.4.1", "httpx==0.28.1", "ruff==0.12.2", "pillow==11.3.0"]
 
 [tool.uv]
 package = false
