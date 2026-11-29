@@ -10,7 +10,7 @@ from threading import Event, Lock
 from typing import Callable, Literal
 from uuid import uuid4
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, model_validator
 
 Color = Literal["blue", "yellow", "green"]
 Slot = Literal["left", "middle", "right"]
