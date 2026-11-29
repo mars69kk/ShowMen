@@ -1,0 +1,17 @@
+# Local secrets and hardware state
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+node_modules/
+dist/
+playwright-report/
+test-results/
+recordings/
+local-calibration/
+run-logs/

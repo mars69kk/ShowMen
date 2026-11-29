@@ -1,0 +1,24 @@
+# Design template only; map to actual implementation before use.
+execution_mode: simulation_or_mock
+model_mode: adaptive_if_available
+models:
+  tactical: gemini-4-hydrogen
+  strategic: null  # verify actual Carbon model ID and access
+limits:
+  max_model_calls_per_task: 12
+  max_carbon_escalations: 2
+  max_recoverable_retries_per_skill: 1
+  max_concurrent_motion_commands: 1
+  observation_max_age_ms: null  # operator-approved, measured, fail closed if unset
+  task_deadline_seconds: null  # set for scenario
+features:
+  detached_hook_enabled: false  # only after mechanical and operator approval
+  physical_execution_enabled: false
+  independent_verification_required: true
+  explicit_resume_authorization: true
+  automatic_unknown_motion_retry: false
+routing:
+  deterministic: [goal_verified, valid_plan_still_applicable]
+  tactical: [routine_goal, known_skill, simple_recovery]
+  strategic: [novel_recoverable_constraint, strategy_rejection]
+  block: [invalid_calibration, sensor_loss, unsafe_workspace, operator_stop, unknown_execution]

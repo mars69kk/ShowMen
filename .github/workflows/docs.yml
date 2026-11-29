@@ -1,0 +1,19 @@
+name: Design baseline checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check required design files
+        run: |
+          set -eu
+          for f in README.md AGENTS.md Constitution.md PRD.md Architecture.md Security.md Task.md ANTIGRAVITY-MASTER-PROMPT.md docs/Physical-Demo.md docs/Evaluation.md templates/Readiness.md config/routing.example.yaml; do
+            test -s "$f"
+          done
+          echo "Design baseline checks only; application and physical tests NOT RUN."
