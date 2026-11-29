@@ -51,3 +51,5 @@ To compile an existing, operator-prepared station-native ActionSequenceRequest J
     uv run --extra rua python -m ingenuity.rua_compile local-calibration/skill.json local-calibration/compiled.json
 
 This uses the documented StationClient.compile_action_sequence and ProgramCompiled contracts: https://github.com/Hebbian-Robotics/rua/blob/main/docs/control-model.md . No lease or motion. The artifact is for local inspection; no default coordinates are provided. Real execution still requires operator-approved geometry and station checks, supervised RUA dispatch, fresh observations and actual test evidence.
+
+For the experimental separate operator-supervised direct-task bridge, see [Supervised-Direct.md](Supervised-Direct.md). It is not the mock graph's physical backend and is not validated on hardware.

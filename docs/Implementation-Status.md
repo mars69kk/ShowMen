@@ -11,3 +11,5 @@ T08: optional Gemini structured model selection and photo adapter, model ID disc
 T09: local HTML Workbench implemented, live camera and browser automation not run.
 T10–T12: physical rehearsals, video and submission not run. Do not represent mock results as real.
 See Run-MVP.md. No credentials, physical calibration or third-party application code included.
+
+Experimental supervised direct-task bridge added (separate CLI, locally reviewed sequence, actual SDK lease/revision interfaces); no real execution performed. Physical graph and detached tool still unimplemented. See Supervised-Direct.md.
